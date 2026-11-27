@@ -55,7 +55,7 @@ const createdBy = "signature development utility: https://ffdev.info, version:"
 func getHandlers() http.Handler {
 	const staticDir = "static"
 	var httpHandler http.Handler
-	if !dev {
+	if dev {
 		httpHandler = http.FileServer(http.Dir(staticDir))
 	} else {
 		static, _ := fs.Sub(staticEmbed, staticDir)
