@@ -94,8 +94,6 @@ func main() {
 	log.Printf("good evening caller... listening on :%s...", port)
 	log.Printf("connect with http://0.0.0.0:%s", port)
 
-	log.Println(appname, version, builtBy, commit, date)
-
 	if !https {
 		err := http.ListenAndServe(routePort, nil)
 		if err != nil {
