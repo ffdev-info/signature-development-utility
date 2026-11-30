@@ -30,7 +30,7 @@ var (
 	// goreleaser vars.
 	appname string = "ffdev-info/sigdev"
 	version string = "0.0.0-dev"
-	builtBy string = "unused"
+	builtBy string = "unused" //lint:ignore U1000 build metadata.
 	commit  string = "0000000000000000000000000000000000000000"
 	date    string = "1970-01-01"
 )
@@ -48,7 +48,7 @@ func init() {
 	flag.BoolVar(&ver, "v", false, "display app version")
 }
 
-const createdBy = "signature development utility: https://ffdev.info, version:"
+const createdBy = "sigdev: https://ffdev.info, version:"
 
 // getHandlers returns a http handler depending on whether we have
 // dev mode set.
@@ -92,7 +92,7 @@ func main() {
 
 	// good night seattle we love you...
 	log.Printf("good evening caller... listening on :%s...", port)
-	log.Printf("connect with http://0.0.0.0:%s", port)
+	log.Printf("connect with http://localhost:%s/ (Roy WASM will not work with: http://0.0.0.0/)", port)
 
 	if !https {
 		err := http.ListenAndServe(routePort, nil)
@@ -156,6 +156,7 @@ func signatureProcessing(writer http.ResponseWriter, request *http.Request, cont
 			// Process the form values and return a container signature
 			// file.
 			signatureFile, fileName := processContainerForm(request.PostForm)
+			signatureFile = fmt.Sprintf("<!-- %s: %s (container signature file) -->\n%s\n", createdBy, version, signatureFile)
 			setHeaders(writer, len(signatureFile), fileName)
 			// Stream the content to the client.
 			reader := strings.NewReader(signatureFile)
@@ -164,7 +165,7 @@ func signatureProcessing(writer http.ResponseWriter, request *http.Request, cont
 		}
 		// Process the form values and return a standard signature file.
 		signatureFile, fileName := processStandardForm(request.PostForm)
-		signatureFile = fmt.Sprintf("<!-- %s %s -->\n%s\n", createdBy, version, signatureFile)
+		signatureFile = fmt.Sprintf("<!-- %s: %s (standard signature file) -->\n%s\n", createdBy, version, signatureFile)
 		setHeaders(writer, len(signatureFile), fileName)
 		// Stream the content to the client.
 		reader := strings.NewReader(signatureFile)
