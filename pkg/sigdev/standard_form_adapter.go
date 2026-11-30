@@ -68,7 +68,11 @@ func (signature *SignatureInterface) ProcessSignature(form url.Values) {
 		maxOffset := form[maxOffsetField]
 		relativity := form[signatureRelativityField]
 		for idx := range signatures {
-			seqs[idx].Sequence = strings.TrimSpace(signatures[idx])
+			sig := strings.TrimSpace(signatures[idx])
+			if sig == "" {
+				return
+			}
+			seqs[idx].Sequence = sig
 			seqs[idx].Offset, _ = strconv.Atoi(offset[idx])
 			rel := relativity[idx]
 			if rel != VAR {
@@ -104,22 +108,26 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 
 	subSequences, _ := processByteSequences(signature)
 
-	var byteSequence = make([]byteSequences, 1)
-	byteSequence[0].ByteSequence = subSequences
-	byteSequence[0].ID = internalSignatureID
-	byteSequence[0].Specificity = specificity
-
 	var internalSignature intSig
 
-	if triggers {
-		byteSequence = append(byteSequence, zipInt)
-		byteSequence = append(byteSequence, ooxmlInt)
-		byteSequence = append(byteSequence, ole2Int)
-		byteSequence = append(byteSequence, gzipInt)
-		_, byteSequence = byteSequence[0], byteSequence[1:]
-	}
+	if subSequences != nil {
 
-	internalSignature.InternalSignature = byteSequence
+		var byteSequence = make([]byteSequences, 1)
+		byteSequence[0].ByteSequence = subSequences
+		byteSequence[0].ID = internalSignatureID
+		byteSequence[0].Specificity = specificity
+
+		if triggers {
+			byteSequence = append(byteSequence, zipInt)
+			byteSequence = append(byteSequence, ooxmlInt)
+			byteSequence = append(byteSequence, ole2Int)
+			byteSequence = append(byteSequence, gzipInt)
+			_, byteSequence = byteSequence[0], byteSequence[1:]
+		}
+
+		internalSignature.InternalSignature = byteSequence
+
+	}
 
 	var format = make([]ffformat, 1)
 
@@ -129,7 +137,7 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 	format[0].MIMEType = signature.MimeType
 	format[0].Extension = signature.Extension
 	format[0].ID = internalSignatureID
-	if !triggers {
+	if !triggers && subSequences != nil {
 		format[0].InternalSignatureID = internalSignatureID
 	}
 

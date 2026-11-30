@@ -5,6 +5,9 @@ import (
 )
 
 func processByteSequences(a *SignatureInterface) ([]byteSequence, error) {
+	if len(a.Sequences) == 0 {
+		return nil, nil
+	}
 	subSequences := make([]byteSequence, len(a.Sequences))
 	for idx, sig := range a.Sequences {
 		var signatureSequence byteSequence
