@@ -45,7 +45,7 @@ test-nocache:
 
 # Docs
 docs:
-  godoc -http 0.0.0.0:8000
+  godoc -http 0.0.0.0:8008
 
 # Build a release snapshot
 build-snapshot:
