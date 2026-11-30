@@ -13,6 +13,9 @@ import (
 // then replace it during the tests.
 var now = time.Now
 
+// We also need a value we can replace for the Unix timestamp.
+var unix = time.Now().Unix
+
 // generateDate returns the current time, i.e. the time the signature
 // file is being created.
 func generateDate() string {

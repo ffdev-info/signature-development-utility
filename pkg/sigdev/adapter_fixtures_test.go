@@ -17,7 +17,7 @@ const standardSignatureOne = `<?xml version="1.0" encoding="UTF-8"?>
   </InternalSignature>
  </InternalSignatureCollection>
  <FileFormatCollection>
-  <FileFormat ID="1" Name="test format" PUID="fmt/123" Version="1.0" MIMEType="application/octet-stream">
+  <FileFormat ID="1" Name="test format" PUID="fmt/123" Version="1.0" MIMEType="application/octet-stream" FormatType="">
    <InternalSignatureID>1</InternalSignatureID>
    <Extension>ext</Extension>
   </FileFormat>

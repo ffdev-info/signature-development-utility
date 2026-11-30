@@ -142,7 +142,7 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 
 	var droidSignature FFSignatureFile
 	droidSignature.Xmlns = signatureFileNamespace
-	droidSignature.Version = fmt.Sprintf("%d", time.Now().Unix())
+	droidSignature.Version = fmt.Sprintf("%d", unix())
 	droidSignature.DateCreated = generateDate()
 
 	droidSignature.InternalSignatureCollection = internalSignature

@@ -36,6 +36,7 @@ func TestStandardSignatureGeneration(t *testing.T) {
 	// Replace time.Now() with a placeholder we can guarantee the result
 	// of when we call it.
 	now = func() time.Time { return time.Date(1970, 1, 1, 0, 0, 0, 651387237, time.UTC) }
+	unix = func() int64 { return 1 }
 	signatureInterface := setupSignatureInterface()
 	standardSignatureFile := signatureInterface.ToDROID(false)
 	// Compare the output with our fixture.
