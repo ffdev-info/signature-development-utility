@@ -88,12 +88,13 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 	// Largely because the DROID signature file is designed as XML and
 	// is fairly counter-intuitive to how we might otherwise like to
 	// work nowadays.
-	var zipInt, ooxmlInt, ole2Int byteSequences
-	var zipFF, ooxmlFF, ole2FF ffformat
+	var zipInt, ooxmlInt, ole2Int, gzipInt byteSequences
+	var zipFF, ooxmlFF, ole2FF, gzipFF ffformat
 	if triggers {
 		zipInt, zipFF = getZIPTrigger()
 		ooxmlInt, ooxmlFF = getOOXMLTrigger()
 		ole2Int, ole2FF = getOLE2Trigger()
+		gzipInt, gzipFF = getGZIPTrigger()
 	}
 
 	// This will be automatically incremented once we are working with
@@ -114,6 +115,7 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 		byteSequence = append(byteSequence, zipInt)
 		byteSequence = append(byteSequence, ooxmlInt)
 		byteSequence = append(byteSequence, ole2Int)
+		byteSequence = append(byteSequence, gzipInt)
 		_, byteSequence = byteSequence[0], byteSequence[1:]
 	}
 
@@ -137,6 +139,7 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 		format = append(format, zipFF)
 		format = append(format, ooxmlFF)
 		format = append(format, ole2FF)
+		format = append(format, gzipFF)
 	}
 	formatCollection.FileFormat = format
 

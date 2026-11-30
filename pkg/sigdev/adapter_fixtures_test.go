@@ -17,7 +17,7 @@ const standardSignatureOne = `<?xml version="1.0" encoding="UTF-8"?>
   </InternalSignature>
  </InternalSignatureCollection>
  <FileFormatCollection>
-  <FileFormat ID="1" Name="test format" PUID="fmt/123" Version="1.0" MIMEType="application/octet-stream" FormatType="">
+  <FileFormat ID="1" Name="test format" PUID="fmt/123" Version="1.0" MIMEType="application/octet-stream">
    <InternalSignatureID>1</InternalSignatureID>
    <Extension>ext</Extension>
   </FileFormat>
@@ -56,5 +56,6 @@ const containerSignatureOne = `<?xml version="1.0" encoding="UTF-8"?>
   <TriggerPuid ContainerType="OLE2" Puid="fmt/111"></TriggerPuid>
   <TriggerPuid ContainerType="ZIP" Puid="fmt/189"></TriggerPuid>
   <TriggerPuid ContainerType="ZIP" Puid="x-fmt/263"></TriggerPuid>
+  <TriggerPuid ContainerType="GZIP" Puid="x-fmt/266"></TriggerPuid>
  </TriggerPuids>
 </ContainerSignatureMapping>`

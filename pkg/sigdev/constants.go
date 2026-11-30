@@ -20,4 +20,7 @@ const triggerZIP1PUID = "fmt/189"
 const triggerZIP2 = "ZIP"
 const triggerZIP2PUID = "x-fmt/263"
 
-const numberOfTriggers = 3
+const triggerGZIP = "GZIP"
+const triggerGZIPPUID = "x-fmt/266"
+
+const numberOfTriggers = 4

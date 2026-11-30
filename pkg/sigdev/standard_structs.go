@@ -45,7 +45,7 @@ type ffformat struct {
 	PUID       string `xml:"PUID,attr"`
 	Version    string `xml:"Version,attr"`
 	MIMEType   string `xml:"MIMEType,attr"`
-	FormatType string `xml:"FormatType,attr"`
+	FormatType string `xml:"FormatType,attr,omitempty"`
 
 	InternalSignatureID         string `xml:"InternalSignatureID,omitempty"`
 	Extension                   string `xml:"Extension,omitempty"`

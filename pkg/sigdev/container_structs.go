@@ -37,7 +37,7 @@ type containerSignature struct {
 
 // fileContainer ...
 type fileContainer struct {
-	Path             string      `xml:"Path"`
+	Path             string      `xml:"Path,omitempty"`
 	BinarySignatures *binarySigs `xml:"BinarySignatures,omitempty"`
 }
 
@@ -73,6 +73,7 @@ func (signatureFile *ContainerSignatureMapping) CreateTriggerPUIDS() {
 	triggerPUIDContainer1 := TriggerPuidContainer{}
 	triggerPUIDContainer2 := TriggerPuidContainer{}
 	triggerPUIDContainer3 := TriggerPuidContainer{}
+	triggerPUIDContainer4 := TriggerPuidContainer{}
 
 	triggerPUIDContainer1.ContainerType = triggerOLE2
 	triggerPUIDContainer1.Puid = triggerOLE2PUID
@@ -83,9 +84,13 @@ func (signatureFile *ContainerSignatureMapping) CreateTriggerPUIDS() {
 	triggerPUIDContainer3.ContainerType = triggerZIP2
 	triggerPUIDContainer3.Puid = triggerZIP2PUID
 
+	triggerPUIDContainer4.ContainerType = triggerGZIP
+	triggerPUIDContainer4.Puid = triggerGZIPPUID
+
 	triggerPUIDContainer[0] = triggerPUIDContainer1
 	triggerPUIDContainer[1] = triggerPUIDContainer2
 	triggerPUIDContainer[2] = triggerPUIDContainer3
+	triggerPUIDContainer[3] = triggerPUIDContainer4
 
 	signatureFile.TriggerPuids.TriggerPUID = triggerPUIDContainer
 }

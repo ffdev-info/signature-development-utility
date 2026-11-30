@@ -143,3 +143,36 @@ func getOLE2Trigger() (byteSequences, ffformat) {
 	ole2.FileFormatCollection.FileFormat[0].ID = "4"
 	return ole2.InternalSignatureCollection.InternalSignature[0], ole2.FileFormatCollection.FileFormat[0]
 }
+
+var gzipSequences = []sequences{
+	{
+		Sequence:   "1F8B08",
+		Offset:     0,
+		MaxOffset:  0,
+		Relativity: "BOF",
+	},
+}
+
+// Create the entries needed for the OLE2 trigger in the standard
+// signature file.
+func getGZIPTrigger() (byteSequences, ffformat) {
+	// Create OLE2 signature sequence.
+	/*
+		X-FMT/266
+		Position type	Absolute from BOF
+		Offset	0
+		Byte order
+		Value	1F8B08
+	*/
+	var gzipSig SignatureInterface
+	gzipSig.PUID = triggerGZIPPUID
+	gzipSig.FormatName = triggerGZIP
+	gzipSig.MimeType = "application/gzip"
+	gzipSig.Extension = ""
+	gzipSig.Sequences = gzipSequences
+	gzip := gzipSig.ToDROID(false)
+	gzip.InternalSignatureCollection.InternalSignature[0].ID = "5"
+	gzip.FileFormatCollection.FileFormat[0].InternalSignatureID = "5"
+	gzip.FileFormatCollection.FileFormat[0].ID = "5"
+	return gzip.InternalSignatureCollection.InternalSignature[0], gzip.FileFormatCollection.FileFormat[0]
+}
