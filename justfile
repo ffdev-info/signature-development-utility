@@ -43,6 +43,10 @@ test:
 test-nocache:
   go test -count=1 ./...
 
+# Run tests without cache and enable shuffle
+test-shuffle:
+  go test -count=1 ./... -shuffle=on
+
 # Docs
 docs:
   godoc -http 0.0.0.0:8008
