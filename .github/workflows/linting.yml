@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os:  ["ubuntu-latest", "macOS-latest"]
+        os:  ["ubuntu-latest"]
         go:  ["1.26.x"]
     runs-on: ${{ matrix.os }}
     steps:
