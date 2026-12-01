@@ -4,7 +4,7 @@ var standardSignatureSequences = `
 <div id="cloned-input-0" class="cloned-input">
     <div class="row">
       <div class="two columns">
-        <label class="left-label" for="signature-input-0">Signature</label>
+        <label class="left-label" for="signature-input-0">Sequence</label>
       </div><div class="ten columns">
         <input
           name="signature-input-0"
@@ -83,7 +83,7 @@ var newSignatureSequences = `
 <div>
     <div class="row">
       <div class="two columns">
-        <label class="left-label" for="signature-input">Signature</label>
+        <label class="left-label" for="signature-input">Sequence</label>
       </div><div class="ten columns">
         <input
           name="PLACEHOLDER"
