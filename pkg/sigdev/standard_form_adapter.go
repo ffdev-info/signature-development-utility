@@ -22,6 +22,7 @@ type SignatureInterface struct {
 	Extension     string      // File format extension.
 	Sequences     []sequences // File format signature sequences.
 	FileVersion   string      // Signature file version number.
+	FormatType    string      // Format classification / type.
 }
 
 // sequences ...
@@ -44,6 +45,7 @@ func (signature *SignatureInterface) ProcessSignature(form url.Values) {
 	const puid = "puid"
 	const mimetype = "mimetype"
 	const triggers = "triggers"
+	const formatType = "format-type"
 	// Signature metadata.
 	signature.PUID = strings.TrimSpace(form[puid][0])
 	signature.FormatName = strings.TrimSpace(form[name][0])
@@ -51,6 +53,7 @@ func (signature *SignatureInterface) ProcessSignature(form url.Values) {
 	signature.MimeType = strings.TrimSpace(form[mimetype][0])
 	signature.Extension = strings.TrimSpace(form[ext][0])
 	signature.FileVersion = fmt.Sprintf("%d", time.Now().Unix())
+	signature.FormatType = strings.TrimSpace(form[formatType][0])
 	// Signature information.
 	const signatureField = "signature-input-0"
 	const offsetField = "offset-0"
@@ -137,6 +140,7 @@ func (signature *SignatureInterface) ToDROID(triggers bool) FFSignatureFile {
 	format[0].MIMEType = signature.MimeType
 	format[0].Extension = signature.Extension
 	format[0].ID = internalSignatureID
+	format[0].FormatType = signature.FormatType
 	if !triggers && subSequences != nil {
 		format[0].InternalSignatureID = internalSignatureID
 	}
